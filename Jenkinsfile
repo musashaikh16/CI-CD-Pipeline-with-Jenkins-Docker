@@ -10,15 +10,15 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t jenkins-cicd-app .'
+                bat 'docker build -t jenkins-cicd-app .'
             }
         }
 
         stage('Deploy Container') {
             steps {
-                sh 'docker stop web-app || true'
-                sh 'docker rm web-app || true'
-                sh 'docker run -d --name web-app -p 8081:80 jenkins-cicd-app'
+                bat 'docker stop web-app 2>nul || exit 0'
+                bat 'docker rm web-app 2>nul || exit 0'
+                bat 'docker run -d --name web-app -p 8081:80 jenkins-cicd-app'
             }
         }
     }
