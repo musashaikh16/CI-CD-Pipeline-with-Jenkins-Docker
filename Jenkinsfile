@@ -1,6 +1,11 @@
 pipeline {
     agent any
 
+    environment {
+        DOCKER = '"C:\\Users\\musas\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe"'
+        DOCKER_HOST = 'tcp://localhost:2375'
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -10,15 +15,15 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                bat 'wsl docker build -t jenkins-cicd-app .'
+                bat '%DOCKER% build -t jenkins-cicd-app .'
             }
         }
 
         stage('Deploy Container') {
             steps {
-                bat 'wsl docker stop web-app 2>nul || exit 0'
-                bat 'wsl docker rm web-app 2>nul || exit 0'
-                bat 'wsl docker run -d --name web-app -p 8081:80 jenkins-cicd-app'
+                bat '%DOCKER% stop web-app 2>nul || exit 0'
+                bat '%DOCKER% rm web-app 2>nul || exit 0'
+                bat '%DOCKER% run -d --name web-app -p 8081:80 jenkins-cicd-app'
             }
         }
     }
